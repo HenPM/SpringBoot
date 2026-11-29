@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html xmlns="http://w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<title>Cadastro Pessoa</title>
+
+      <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+	  <!--
+      <link type="text/css" rel="stylesheet" th:href="@{/materialize/css/materialize.min.css}"  media="screen,projection"/>
+	  <link type="text/css" rel="stylesheet" th:href="@{/materialize/css/materialize.css}"  media="screen,projection"/> -->
+	  <!-- Compiled and minified CSS -->
+	      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+	      <!-- Compiled and minified JavaScript -->
+	      <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+	  <style>
+		table.striped > tbody > tr:nth-child(odd) {
+			background-color: rgb(184,184,184);
+		}
+		
+		form input[type=submit]{
+			color: white;
+		}
+		
+	
+		  
+		  body {
+		    display: flex;
+		    min-height: 100vh;
+		    flex-direction: column;
+		  }
+
+		 
+		  main {
+		    flex: 1 0 auto;
+			margin-bottom:3%;
+		  }
+		
+		</style>
+</head>
+
+<body>
+	<nav style="margin-bottom:2%">
+		  <div class="nav-wrapper">
+		    <a href="#" class="brand-logo right">Logo</a>
+		    <ul id="nav-mobile" class="left hide-on-med-and-down">
+				<li><a href="/springboot">Inicio</a></li>
+		     <li><a th:href="@{../cadastropessoa}">Cadastrar Pessoa</a></li>
+		     
+		      <li><a href="collapsible.html">JavaScript</a></li>
+		    </ul>
+		  </div>
+		</nav>
+		<main>
+	<div class="container">
+
+		<div th:each="p: ${pessoaobj}">
+			<div class="row">
+				
+				<p>ID: <span th:text=${p.id}></span></p>
+				<p>Nome: <span th:text=${p.nome}></span></p>
+				<p>Sobrenome: <span th:text=${p.sobrenome}></span></p>
+				<p>Idade: <span th:text=${p.idade}></span></p>
+		    </div>
+			
+			</div>
+			
+			<br>
+			
+			<div th:each="m : ${msg}">
+				<span th:text = "${m}"></span>
+
+			</div>
+			
+			<br>
+			<div class="row">
+				<form th:action="@{/addfonepessoa/{pessoaid}(pessoaid=${pessoaobj.id})}"  method="POST" class="col s12" onSubmit="return validarcampos()? true : false" >
+					<div class="row">
+								<div class="input-field col s6">
+									<label for="numero" class="active">Telefone:</label>
+									<input id="numero" name="numero" class="validate" placeholder="(00)00000-0000" >
+								</div>	
+								<div class="input-field col s6">
+									<label for="tipo" class="active">Tipo:</label>
+								    <input id="tipo" name="tipo" class="validate" >
+								</div>	
+								
+								<input type="submit" value="Adicionar"  class="waves-effect waves-light btn" >
+					</div>				
+					
+					
+				</form>	
+				
+			</div>
+			
+			<table class="striped">
+				  
+				  <caption>Listagem de Pessoas</caption>
+
+				  <!-- Header section (contains column names) -->
+				  <thead>
+				    <tr>
+				      
+				      <th>Telefone</th>
+				      <th>Tipo</th>
+					  
+					  <th>Editar</th>
+					  <th>Excluir</th>
+				    </tr>
+				  </thead>
+
+				  <!-- Body section (contains the primary dataset) -->
+				  <tbody>
+				    <tr th:each = "fone : ${telefones}">
+				     
+				      
+				      <td th:text = "${fone.numero}"></td>
+					  <td th:text = "${fone.tipo}"></td>
+					 <!--  <td ><a th:href="@{/editartelefone/{idpessoa}(idpessoa=${fone.id})}">Editar</a></td> -->
+					  <td ><a th:href="@{/removertelefone/{idtelefone}(idtelefone=${fone.id})}">Excluir</a></td> 
+				    </tr>
+				   
+				  </tbody>
+				  </table>
+				  </div>
+				 </main> 
+				  <footer class="page-footer">
+				            <div class="container">
+				              <div class="row">
+				                <div class="col l6 s12">
+				                  <h5 class="white-text">Footer Content</h5>
+				                  <p class="grey-text text-lighten-4">You can use rows and columns here to organize your footer content.</p>
+				                </div>
+				                <div class="col l4 offset-l2 s12">
+				                  <h5 class="white-text">Links</h5>
+				                  <ul>
+				                    <li><a class="grey-text text-lighten-3" href="#!">Link 1</a></li>
+				                    <li><a class="grey-text text-lighten-3" href="#!">Link 2</a></li>
+				                    <li><a class="grey-text text-lighten-3" href="#!">Link 3</a></li>
+				                    <li><a class="grey-text text-lighten-3" href="#!">Link 4</a></li>
+				                  </ul>
+				                </div>
+				              </div>
+				            </div>
+				            <div class="footer-copyright">
+				              <div class="container">
+				              © 2014 Copyright Text
+				              <a class="grey-text text-lighten-4 right" href="#!">More Links</a>
+				              </div>
+				            </div>
+				          </footer>
+	<!--
+	  <script type="text/javascript" th:src="@{/materialize/js/materialize.min.js}"></script>
+	  <script type="text/javascript" th:src="@{/materialize/js/materialize.js}"></script> -->
+	  
+	  
+	  <script type="text/javascript">
+		
+	  function  validarcampos(){
+		var numero = document.getElementById('numero').value;
+		var tipo = document.getElementById('tipo').value;
+		
+		if(numero === ''){
+			alert('Informe o numero');
+			return false;
+		} else
+		if(tipo === ''){
+			alert('Informe o tipo');
+			return false;
+		}
+		return true;
+	  }
+	  
+	  
+	  </script>
+</body>
+
+</html>
